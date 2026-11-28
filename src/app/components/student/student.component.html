@@ -1,0 +1,90 @@
+<h1 class="text-center alert alert-info mt-5">Student Task</h1>
+<div class="container-fluid mt-5">
+    <div class="row" *ngIf="studentArr.length>0;else nostudent">
+    <div class="col-md-4">
+<div class="card">
+    <div class="card-header"><h1 class="text-center">{{isIneditmode? "Update Student" : "Add Student"}}</h1>
+</div>
+    <div class="card-body">
+        <div class="form-group">
+            <label for="Firstname">Firstname</label>
+            <input type="text" class="form-control" #FirstnameRef>
+        </div>
+        <div class="form-group">
+            <label for="LastName">LastName</label>
+            <input type="text" class="form-control" #LastNameRef>
+        </div>
+        <div class="form-group">
+            <label for="LastName">RollNo</label>
+            <input type="number" class="form-control" #RollNoRef>
+        </div>
+        <div class="form-group">
+            <label for="isActive">isActive</label>
+            <select #isActiveRef class="form-control">
+                <option value="">Select</option>
+                <option value="true">yes</option>
+                <option value="false">no</option>
+            </select>
+            <button class="btn btn-block bg-info"
+            *ngIf="!isIneditmode"
+            (click)="AddStudent()">Add Blog</button>
+                             <button class="btn btn-block bg-danger"
+                            *ngIf="isIneditmode" (click)="updateStd()">Update Student</button>
+
+        </div>
+    </div>
+
+</div>
+</div>
+<div class="col-md-6 offset-md-1">
+    <div class="card">
+        <div class="card-body">
+        <table class=" table table-responsive table-bordered">
+        <thead class="text-center">
+            <tr>
+                <th>SrNo.</th>
+                <th>Firstname</th>
+                <th>LastName</th>
+                <th>RollNo</th>
+                <th>isActive</th>
+                <th>Edit</th>
+                <th>Delete</th>
+
+            </tr>
+        </thead>
+        <tbody *ngFor="let student of studentArr ; let i=index" trackby:StdId;>
+            <tr>
+                <td>{{i+1}}</td>
+                <td>{{student.Firstname}}</td>
+                <td>{{student.LastName}}</td>
+                    <td>{{student.RollNo}}</td>
+
+                <td class="text-center">
+                    <span class="badge" [ngClass]="{
+                        'badge-info':student.isActive,
+                        'badge-danger':!student.isActive
+                    }">
+                    {{student.isActive?'yes' :'no'}}</span></td>
+                <td><button mat-mini-fab color="primary"
+                    (click)="EditStudent(student)"><mat-icon>edit</mat-icon></button></td>
+                <td><button mat-mini-fab color="warn" class="mr-2"
+                              [disabled]="updateId===student.StdId" 
+                              (click)="deleteStudent(student.StdId)"><mat-icon>delete</mat-icon></button></td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    </div>
+</div>
+
+
+
+</div>
+
+
+
+
+</div>
+<ng-template #nostudent>
+<p>No Student</p>
+</ng-template>

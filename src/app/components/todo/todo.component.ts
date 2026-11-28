@@ -100,4 +100,18 @@ export class TodoComponent implements OnInit {
 
     }
   }
+
+  //onchange
+  onchnage(todo:Itodo){
+    
+
+    let updateobj={
+      
+IsCompleted:!todo.IsCompleted
+    }
+        let index=this.todoArr.findIndex(t=>t.TodoId===todo.TodoId)
+this.todoArr[index].IsCompleted=updateobj.IsCompleted;
+          this.Snackbar.shoMessage("Checkbox Updated Sucsesfully!!")
+
+  }
 }

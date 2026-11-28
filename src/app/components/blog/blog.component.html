@@ -1,0 +1,65 @@
+<h1 class="text-center alert alert-info">Blog Task</h1>
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header">
+        <h2 class="text-center bg-primary text-white"> {{IsIneditMode? "Update Blog" : "Add Blog"}}</h2>
+                </div>
+                <div class="card-body">
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" class="form-control" #TitleREf>
+                </div>
+                <div class="form-group">
+                    <label for="author">Author</label>
+                    <input type="text" class="form-control" #AuthorRef>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" class="form-control" row="3" #DescriptionREf></textarea>
+                </div>
+
+                <button class="btn btn-block bg-primary"
+                *ngIf="!IsIneditMode" (click)="AddBlogs()">Add Blog</button>
+                             <button class="btn btn-block bg-danger"*ngIf="IsIneditMode"
+                             (click)="UpdateBlogs()">Update Blog</button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="row" *ngIf="BlogsArr.length> 0;else noblog">
+        <div class="col-md-3 mt-5" *ngFor="let blog of BlogsArr trackby:blogId">
+            <div class="card h-100">
+            <div class="card-header">
+        <h3> {{blog.title}}</h3>            </div>
+
+<div class="card-body>">
+    {{blog.description}}
+    <br>
+        <strong>Author: {{blog.author}}</strong>
+
+
+</div>   
+
+<div class="card-footer d-flex justify-content-between align-items-center">
+<button mat-mini-fab color="primary"
+(click)="EditBlogs(blog)"><mat-icon>edit</mat-icon></button>
+                             <button mat-mini-fab color="warn" class="mr-2"
+                             
+                             [disabled]="updateId===blog.blogId"
+                             (click)="RemoveBlogs(blog.blogId)"
+                             ><mat-icon>delete</mat-icon></button>
+
+</div>     
+        </div>
+    </div>
+    
+    </div>
+    </div>
+    <ng-template #noblog>
+        <p>NO blogs added yet.....</p>
+    </ng-template>
+        <div>
